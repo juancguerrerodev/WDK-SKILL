@@ -1,0 +1,25 @@
+{
+  "enabledPlugins": {
+    "feature-dev@local-plugins": true,
+    "commit-commands@local-plugins": true,
+    "code-review@local-plugins": true,
+    "agent-sdk-dev@local-plugins": true,
+    "claude-opus-4-5-migration@local-plugins": true,
+    "explanatory-output-style@local-plugins": true,
+    "frontend-design@local-plugins": true,
+    "hookify@local-plugins": true,
+    "learning-output-style@local-plugins": true,
+    "plugin-dev@local-plugins": true,
+    "pr-review-toolkit@local-plugins": true,
+    "ralph-wiggum@local-plugins": true,
+    "security-guidance@local-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "local-plugins": {
+      "source": {
+        "source": "directory",
+        "path": ".claude/plugins"
+      }
+    }
+  }
+}

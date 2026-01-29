@@ -1,157 +1,257 @@
-# 🌐 OpenUSDT — The Open Source USDT Payment Gateway
+# WDK Skill - Wallet Development Kit Integration
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/openusdt/openusdt/ci.yml?label=build)](https://github.com/openusdt/openusdt/actions)
-[![npm](https://img.shields.io/npm/v/@openusdt/sdk)](https://www.npmjs.com/package/@openusdt/sdk)
-[![Discord](https://img.shields.io/discord/1234567890?logo=discord&label=community)](https://discord.gg/openusdt)
-[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](#-contributing)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-green.svg)](https://agentskills.io)
+[![WDK](https://img.shields.io/badge/WDK-Tether-00A3E0.svg)](https://docs.wallet.tether.io/)
 
-> **Stripe did it for credit cards.**  
-> **We’re doing it for USDT.**  
-> 100% open-source. No fees. Vibecoder-friendly.
+> **Build self-custodial wallets with AI assistance.**
+> A universal Agent Skill for integrating Tether's Wallet Development Kit into any project.
 
 ---
 
-## ✨ What is OpenUSDT?
+## What is WDK Skill?
 
-OpenUSDT is an **open-source, developer-first payment gateway for USDT** across multiple blockchains (TRON, Ethereum, Polygon, Solana).  
-It’s designed to be **prompt-friendly for Lovable.dev**, simple for *vibecoders*, and powerful enough for production apps.
+WDK Skill is an [Agent Skill](https://agentskills.io) that helps developers integrate **Tether's Wallet Development Kit (WDK)** into any project. It works with Claude Code, Cursor, VS Code, OpenAI Codex, Gemini CLI, and 20+ other AI coding assistants.
 
-✅ Accept USDT in minutes  
-✅ No middlemen, no fees — just network gas  
-✅ Lovable.dev integration (prompt recipes)  
-✅ Supabase edge-function templates  
-✅ React widgets + npm SDK  
-✅ Sandbox simulator for testing  
-✅ Webhook events (Stripe-style)
+### What it does:
+
+- **Installation Wizard** - Set up WDK from scratch with guided steps
+- **Integration Helper** - Add wallet capabilities to existing projects
+- **Operations Guide** - Execute transactions, swaps, bridges, and more
+
+### Supported Platforms:
+
+- Node.js / TypeScript
+- React Native / Expo
+- Browser / Vanilla JS
+
+### Supported Blockchains:
+
+| Chain | Module |
+|-------|--------|
+| Ethereum | `@tetherto/wdk-wallet-evm` |
+| Polygon | `@tetherto/wdk-wallet-evm` |
+| Arbitrum | `@tetherto/wdk-wallet-evm` |
+| TON | `@tetherto/wdk-wallet-ton` |
+| Bitcoin | `@tetherto/wdk-wallet-btc` |
+| TRON | `@tetherto/wdk-wallet-tron` |
+| Solana | `@tetherto/wdk-wallet-sol` |
 
 ---
 
-## 🛠️ Tech Stack
+## Quick Start
 
-- **Core API** — Hono/Fastify (runs anywhere: Node, Edge, Workers)  
-- **Chains** — TRON (TRC-20), Ethereum/Polygon (ERC-20), Solana (SPL)  
-- **Storage/DB** — Supabase (optional templates)  
-- **SDK** — `@openusdt/sdk` (JavaScript/TypeScript)  
-- **UI** — `@openusdt/widgets` (React drop-ins)  
-- **MCP Tool** — for AI agents & vibe coding  
-- **CLI** — `openusdt` for init/dev/simulate  
+### Using with Claude Code
 
----
-
-## ⚡ Quickstart
-
-### 1. Install SDK
 ```bash
-npm install @openusdt/sdk @openusdt/widgets
-2. Create a Payment Intent
-ts
-Copy code
-import { OpenUSDT } from "@openusdt/sdk";
+# Install the skill
+claude plugins add wdk-skill
 
-const client = new OpenUSDT({ baseUrl: "http://localhost:8787" });
+# Use the skill
+claude> /wdk init
+```
 
-const pi = await client.createPaymentIntent({
-  amountUsd: 19.99,
-  network: "tron",
-  metadata: { orderId: "ORD-42" }
+### Using with Other Agents
+
+Copy the `SKILL.md` file to your agent's skills directory, or point your agent to this repository.
+
+### Manual Integration
+
+```bash
+# Install WDK
+npm install @tetherto/wdk @tetherto/wdk-wallet-evm
+
+# Initialize in your code
+```
+
+```typescript
+import { WDK } from '@tetherto/wdk';
+import { WalletManagerEvm } from '@tetherto/wdk-wallet-evm';
+
+const wdk = new WDK('your twelve word seed phrase')
+  .registerWallet('ethereum', WalletManagerEvm, {
+    rpcUrl: 'https://eth.llamarpc.com',
+  });
+
+const account = await wdk.getAccount('ethereum', 0);
+const balance = await account.getBalance();
+```
+
+---
+
+## Repository Structure
+
+```
+wdk-skill/
+├── SKILL.md              # Main skill file (Agent Skills standard)
+├── README.md             # This file
+├── LICENSE               # Apache 2.0
+│
+├── scripts/              # Automation scripts
+│   ├── install-wdk.js
+│   ├── setup-nodejs.js
+│   ├── setup-react-native.js
+│   └── setup-browser.js
+│
+├── references/           # Detailed documentation
+│   ├── getting-started.md
+│   ├── api-reference.md
+│   ├── platforms/
+│   │   ├── nodejs.md
+│   │   ├── react-native.md
+│   │   └── browser.md
+│   └── operations/
+│       ├── wallets.md
+│       ├── transactions.md
+│       ├── swaps.md
+│       ├── bridges.md
+│       └── lending.md
+│
+├── templates/            # Ready-to-use code templates
+│   ├── nodejs/
+│   ├── react-native/
+│   └── browser/
+│
+└── .claude/              # Claude Code plugin
+    └── plugins/
+        └── wdk-skill/
+```
+
+---
+
+## Compatible Agents
+
+WDK Skill follows the [Agent Skills specification](https://agentskills.io) and works with:
+
+| Agent | Status |
+|-------|--------|
+| Claude Code | Supported |
+| Cursor | Supported |
+| VS Code (Copilot) | Supported |
+| OpenAI Codex | Supported |
+| Gemini CLI | Supported |
+| Goose | Supported |
+| Roo Code | Supported |
+| And 15+ more... | Supported |
+
+---
+
+## Features
+
+### Installation Wizard
+
+When you ask to set up WDK, the skill will:
+
+1. Detect your project type (Node.js, React Native, Browser)
+2. Install the appropriate dependencies
+3. Create configuration files
+4. Set up environment variables
+5. Generate starter code
+
+### Integration Helper
+
+Add WDK capabilities to existing projects:
+
+- Express/Fastify APIs
+- React/Next.js apps
+- React Native/Expo mobile apps
+- Vanilla JavaScript
+
+### Operations Guide
+
+Get help with common operations:
+
+- **Wallets** - Create, import, derive accounts
+- **Transactions** - Send, receive, estimate gas
+- **Swaps** - Token exchanges via ParaSwap
+- **Bridges** - Cross-chain transfers via USDT0
+- **Lending** - DeFi operations via Aave
+
+---
+
+## Examples
+
+### Create a Multi-Chain Wallet
+
+```typescript
+import { WDK } from '@tetherto/wdk';
+import { WalletManagerEvm } from '@tetherto/wdk-wallet-evm';
+import { WalletManagerTon } from '@tetherto/wdk-wallet-ton';
+
+const wdk = new WDK(seed)
+  .registerWallet('ethereum', WalletManagerEvm, { rpcUrl: ETH_RPC })
+  .registerWallet('polygon', WalletManagerEvm, { rpcUrl: POLYGON_RPC, chainId: 137 })
+  .registerWallet('ton', WalletManagerTon, { rpcUrl: TON_RPC });
+
+// Get accounts
+const ethAccount = await wdk.getAccount('ethereum', 0);
+const polygonAccount = await wdk.getAccount('polygon', 0);
+const tonAccount = await wdk.getAccount('ton', 0);
+```
+
+### Execute a Token Swap
+
+```typescript
+import { SwapProtocolParaswap } from '@tetherto/wdk-swap-paraswap';
+
+wdk.registerProtocol('paraswap', SwapProtocolParaswap, {});
+
+const account = await wdk.getAccount('ethereum', 0);
+const swap = account.getSwapProtocol('paraswap');
+
+await swap.swap({
+  srcToken: USDC_ADDRESS,
+  destToken: USDT_ADDRESS,
+  amount: '1000000000',
+  slippage: 1,
 });
+```
 
-console.log(pi.depositAddress, pi.qr);
-3. Embed Checkout Widget
-tsx
-Copy code
-import { USDTCheckout } from "@openusdt/widgets";
+### Bridge Assets Cross-Chain
 
-<USDTCheckout amountUsd={19.99} network="tron" onSuccess={(pi) => {
-  alert("Payment confirmed!");
-}} />
-4. Handle Webhook (Supabase Edge Function example)
-ts
-Copy code
-import { verify } from "@openusdt/verifier";
+```typescript
+import { BridgeProtocolUSDT0 } from '@tetherto/wdk-bridge-usdt0';
 
-export default async function handler(req) {
-  const sig = req.headers["openusdt-signature"];
-  const event = verify(req.rawBody, sig, process.env.OPENUSDT_WH_SECRET);
+wdk.registerProtocol('usdt0', BridgeProtocolUSDT0, {});
 
-  if (event.type === "payment_intent.succeeded") {
-    // Mark order as paid ✅
-  }
-  return { status: 200 };
-}
-🧑‍💻 Lovable Prompt Recipes
-Paste these directly into Lovable.dev
+const account = await wdk.getAccount('ethereum', 0);
+const bridge = account.getBridgeProtocol('usdt0');
 
-Basic Checkout
-“Install @openusdt/sdk and @openusdt/widgets. Add a /checkout page with <USDTCheckout amountUsd={19.99} network='tron' />. Configure webhook /api/openusdt_webhook to mark orders as paid in Supabase.”
+await bridge.bridge({
+  destChain: 'polygon',
+  amount: '1000000000',
+  recipient: recipientAddress,
+});
+```
 
-Admin Payments Page
-“Create an admin route /admin/payments that lists all confirmed payments from Supabase payments table, with filters for network and status.”
+---
 
-📦 Packages
-@openusdt/sdk → JavaScript/TypeScript client
+## Resources
 
-@openusdt/widgets → React checkout/drop-in components
+- **WDK Documentation**: https://docs.wallet.tether.io/
+- **WDK GitHub**: https://github.com/tetherto/wdk-core
+- **Agent Skills Spec**: https://agentskills.io
+- **Discord Community**: https://discord.gg/arYXDhHB2w
 
-@openusdt/verifier → Webhook signature verification
+---
 
-openusdt/cli → CLI for sandbox, simulate txs, init projects
+## Contributing
 
-openusdt/mcp → Model Context Protocol tool for AI integration
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-📊 Roadmap
- MVP: TRON + Ethereum support, static addresses, widget, Supabase example
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/awesome`)
+3. Commit changes (`git commit -m 'Add awesome feature'`)
+4. Push to branch (`git push origin feature/awesome`)
+5. Open a Pull Request
 
- Derived addresses (HD wallets, sweeper)
+---
 
- Polygon + Solana support
+## License
 
- Refunds, under/overpay handling
+Apache 2.0 - See [LICENSE](LICENSE) for details.
 
- Hosted checkout links
+---
 
- Payouts (merchant disbursements)
-
- KYT hooks + compliance modules
-
-👉 Check the Issues for what’s next!
-
-🤝 Contributing
-We welcome PRs, issues, and ideas!
-See CONTRIBUTING.md for guidelines.
-
-Fork the repo
-
-Create your feature branch (git checkout -b feature/awesome)
-
-Commit changes (git commit -m 'Add some awesome')
-
-Push (git push origin feature/awesome)
-
-Open a PR 🎉
-
-🛡️ Security
-Webhook signatures (HMAC w/ timestamp)
-
-Configurable confirmations per network
-
-Non-custodial by default
-
-Custody mode optional (merchant-side only)
-
-See SECURITY.md for reporting vulnerabilities.
-
-📜 License
-Apache 2.0 — free for personal and commercial use.
-See LICENSE for details.
-
-🌍 Join the Community
-💬 Discord
-
-🐦 Twitter
-
-📖 Docs
-
-Made with ❤️ for builders, vibecoders & dreamers.
-Accept USDT anywhere, in minutes.
+**Built for developers, by developers.**
+*Integrate self-custodial wallets into any project with AI assistance.*
