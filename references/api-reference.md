@@ -286,6 +286,78 @@ await swap.swap({
 });
 ```
 
+#### SwapProtocol Methods
+
+##### `swap(params)`
+
+Execute a token swap.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `srcToken` | `string` | Source token address |
+| `destToken` | `string` | Destination token address |
+| `amount` | `string` | Amount to swap (in smallest unit) |
+| `slippage` | `number` | Slippage tolerance percentage |
+| `recipient` | `string?` | Recipient address (optional) |
+| `deadline` | `number?` | Unix timestamp deadline (optional) |
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `getQuote(params)`
+
+Get swap rate before executing.
+
+```typescript
+const quote = await swap.getQuote({
+  srcToken: '0x...',
+  destToken: '0x...',
+  amount: '1000000000',
+});
+console.log('Expected output:', quote.destAmount);
+console.log('Price impact:', quote.priceImpact);
+```
+
+Returns: `Promise<SwapQuote>`
+
+##### `getAllowance(tokenAddress)`
+
+Check current token allowance.
+
+```typescript
+const allowance = await swap.getAllowance('0x...');
+```
+
+Returns: `Promise<string>`
+
+##### `approve(tokenAddress, amount?)`
+
+Approve token spending for swaps.
+
+```typescript
+// Unlimited approval
+await swap.approve('0x...');
+
+// Specific amount
+await swap.approve('0x...', '1000000000');
+```
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `swapExactOutput(params)`
+
+Swap for exact output amount.
+
+```typescript
+await swap.swapExactOutput({
+  srcToken: '0x...',
+  destToken: '0x...',
+  destAmount: '1000000000', // Exact amount to receive
+  slippage: 1,
+});
+```
+
+Returns: `Promise<string>` (transaction hash)
+
 ### BridgeProtocolUSDT0
 
 Cross-chain bridge via USDT0.
@@ -303,6 +375,46 @@ await bridge.bridge({
   recipient: '0xRecipientOnPolygon...',
 });
 ```
+
+#### BridgeProtocol Methods
+
+##### `bridge(params)`
+
+Execute a cross-chain bridge transfer.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `destChain` | `string` | Destination chain name |
+| `amount` | `string` | Amount to bridge (in smallest unit) |
+| `recipient` | `string` | Recipient address on destination chain |
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `getQuote(params)`
+
+Get bridge fee estimate.
+
+```typescript
+const quote = await bridge.getQuote({
+  destChain: 'polygon',
+  amount: '1000000000',
+});
+console.log('Bridge fee:', quote.fee);
+console.log('Estimated time:', quote.estimatedTime);
+```
+
+Returns: `Promise<BridgeQuote>`
+
+##### `getSupportedChains()`
+
+Get list of supported destination chains.
+
+```typescript
+const chains = await bridge.getSupportedChains();
+// ['polygon', 'arbitrum', 'optimism', ...]
+```
+
+Returns: `Promise<string[]>`
 
 ### LendingProtocolAave
 
@@ -341,6 +453,78 @@ await lending.withdraw({
   amount: '1000000000',
 });
 ```
+
+#### LendingProtocol Methods
+
+##### `supply(params)`
+
+Supply assets to the lending pool.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `asset` | `string` | Token address to supply |
+| `amount` | `string` | Amount to supply (in smallest unit) |
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `borrow(params)`
+
+Borrow assets against supplied collateral.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `asset` | `string` | Token address to borrow |
+| `amount` | `string` | Amount to borrow (in smallest unit) |
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `repay(params)`
+
+Repay borrowed assets.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `asset` | `string` | Token address to repay |
+| `amount` | `string` | Amount to repay (in smallest unit) |
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `withdraw(params)`
+
+Withdraw supplied assets.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `asset` | `string` | Token address to withdraw |
+| `amount` | `string` | Amount to withdraw (in smallest unit) |
+
+Returns: `Promise<string>` (transaction hash)
+
+##### `getPosition()`
+
+Get current lending position.
+
+```typescript
+const position = await lending.getPosition();
+console.log('Total supplied:', position.totalSupplied);
+console.log('Total borrowed:', position.totalBorrowed);
+console.log('Health factor:', position.healthFactor);
+```
+
+Returns: `Promise<LendingPosition>`
+
+##### `getAssetData(asset)`
+
+Get data for a specific asset in the lending pool.
+
+```typescript
+const data = await lending.getAssetData('0x...');
+console.log('Supply APY:', data.supplyAPY);
+console.log('Borrow APY:', data.borrowAPY);
+console.log('Available liquidity:', data.availableLiquidity);
+```
+
+Returns: `Promise<AssetData>`
 
 ---
 
