@@ -65,8 +65,8 @@ const wdk = new WDK(seed);
 ### Step 3: Register Wallets
 
 ```typescript
-import { WalletManagerEvm } from '@anthropic/wdk-wallet-evm';
-import { WalletManagerTon } from '@anthropic/wdk-wallet-ton';
+import { WalletManagerEvm } from '@tetherto/wdk-wallet-evm';
+import { WalletManagerTon } from '@tetherto/wdk-wallet-ton';
 
 wdk
   .registerWallet('ethereum', WalletManagerEvm, { rpcUrl: 'https://...' })
