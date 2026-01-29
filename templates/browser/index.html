@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WDK Wallet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+
+    h2 {
+      margin: 0 0 15px 0;
+      color: #666;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0066cc;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #0052a3;
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #666;
+    }
+
+    button.secondary:hover {
+      background: #555;
+    }
+
+    .info {
+      background: #f0f7ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .info-label {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: #333;
+      word-break: break-all;
+      font-family: monospace;
+    }
+
+    .balance {
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .error {
+      color: #cc0000;
+      background: #ffebeb;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .success {
+      color: #006600;
+      background: #e6ffe6;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 10px;
+      word-break: break-all;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>WDK Wallet</h1>
+
+  <!-- Connect Section -->
+  <div id="connect-section" class="card">
+    <h2>Connect Wallet</h2>
+    <div class="form-group">
+      <label>Seed Phrase (12 words)</label>
+      <input type="password" id="seed-input" placeholder="word1 word2 word3 ...">
+    </div>
+    <button onclick="connect()">Connect</button>
+    <p style="font-size: 12px; color: #999; margin-top: 10px;">
+      Warning: Never enter your real seed phrase on untrusted websites.
+      This is for demonstration only.
+    </p>
+  </div>
+
+  <!-- Wallet Section -->
+  <div id="wallet-section" class="card hidden">
+    <h2>Ethereum Wallet</h2>
+
+    <div class="info">
+      <div class="info-label">Address</div>
+      <div class="info-value" id="wallet-address">-</div>
+    </div>
+
+    <div class="info">
+      <div class="info-label">Balance</div>
+      <div class="balance" id="wallet-balance">-</div>
+    </div>
+
+    <button onclick="refreshBalance()" class="secondary" style="margin-top: 10px;">
+      Refresh Balance
+    </button>
+  </div>
+
+  <!-- Send Section -->
+  <div id="send-section" class="card hidden">
+    <h2>Send ETH</h2>
+
+    <div class="form-group">
+      <label>Recipient Address</label>
+      <input type="text" id="send-to" placeholder="0x...">
+    </div>
+
+    <div class="form-group">
+      <label>Amount (ETH)</label>
+      <input type="text" id="send-amount" placeholder="0.01">
+    </div>
+
+    <button onclick="sendTransaction()" id="send-button">Send</button>
+
+    <div id="send-result"></div>
+  </div>
+
+  <!-- Disconnect -->
+  <div id="disconnect-section" class="hidden">
+    <button onclick="disconnect()" class="secondary">Disconnect</button>
+  </div>
+
+  <!-- Load WDK from CDN -->
+  <script src="https://unpkg.com/@tetherto/wdk/dist/wdk.browser.js"></script>
+  <script src="https://unpkg.com/@tetherto/wdk-wallet-evm/dist/wdk-wallet-evm.browser.js"></script>
+
+  <script>
+    let wdk = null;
+    let account = null;
+
+    async function connect() {
+      const seedInput = document.getElementById('seed-input');
+      const seed = seedInput.value.trim();
+
+      if (!seed || seed.split(' ').length < 12) {
+        alert('Please enter a valid 12-word seed phrase');
+        return;
+      }
+
+      try {
+        // Initialize WDK
+        wdk = new WDK.WDK(seed)
+          .registerWallet('ethereum', WDKWalletEvm.WalletManagerEvm, {
+            rpcUrl: 'https://eth.llamarpc.com',
+            chainId: 1,
+          });
+
+        // Get first account
+        account = await wdk.getAccount('ethereum', 0);
+
+        // Update UI
+        await updateWalletUI();
+
+        // Show wallet sections
+        document.getElementById('connect-section').classList.add('hidden');
+        document.getElementById('wallet-section').classList.remove('hidden');
+        document.getElementById('send-section').classList.remove('hidden');
+        document.getElementById('disconnect-section').classList.remove('hidden');
+
+        // Clear seed input
+        seedInput.value = '';
+      } catch (error) {
+        alert('Error connecting: ' + error.message);
+      }
+    }
+
+    async function updateWalletUI() {
+      const address = await account.getAddress();
+      const balance = await account.getBalance();
+      const ethBalance = (parseFloat(balance) / 1e18).toFixed(6);
+
+      document.getElementById('wallet-address').textContent = address;
+      document.getElementById('wallet-balance').textContent = ethBalance + ' ETH';
+    }
+
+    async function refreshBalance() {
+      try {
+        await updateWalletUI();
+      } catch (error) {
+        alert('Error refreshing: ' + error.message);
+      }
+    }
+
+    async function sendTransaction() {
+      const to = document.getElementById('send-to').value.trim();
+      const amountEth = document.getElementById('send-amount').value.trim();
+      const resultDiv = document.getElementById('send-result');
+      const sendButton = document.getElementById('send-button');
+
+      // Validate
+      if (!to || !to.startsWith('0x')) {
+        resultDiv.innerHTML = '<div class="error">Invalid recipient address</div>';
+        return;
+      }
+
+      if (!amountEth || isNaN(parseFloat(amountEth))) {
+        resultDiv.innerHTML = '<div class="error">Invalid amount</div>';
+        return;
+      }
+
+      try {
+        sendButton.disabled = true;
+        sendButton.textContent = 'Sending...';
+        resultDiv.innerHTML = '<div class="loading">Processing transaction...</div>';
+
+        const value = (parseFloat(amountEth) * 1e18).toString();
+        const txHash = await account.sendTransaction({ to, value });
+
+        resultDiv.innerHTML = `
+          <div class="success">
+            Transaction sent!<br>
+            <a href="https://etherscan.io/tx/${txHash}" target="_blank">${txHash}</a>
+          </div>
+        `;
+
+        // Clear form
+        document.getElementById('send-to').value = '';
+        document.getElementById('send-amount').value = '';
+
+        // Refresh balance
+        await refreshBalance();
+      } catch (error) {
+        resultDiv.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = 'Send';
+      }
+    }
+
+    function disconnect() {
+      wdk = null;
+      account = null;
+
+      document.getElementById('connect-section').classList.remove('hidden');
+      document.getElementById('wallet-section').classList.add('hidden');
+      document.getElementById('send-section').classList.add('hidden');
+      document.getElementById('disconnect-section').classList.add('hidden');
+
+      document.getElementById('wallet-address').textContent = '-';
+      document.getElementById('wallet-balance').textContent = '-';
+      document.getElementById('send-result').innerHTML = '';
+    }
+  </script>
+</body>
+</html>

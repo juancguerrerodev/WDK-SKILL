@@ -1,0 +1,86 @@
+{
+  "name": "local-plugins",
+  "displayName": "Local Claude Code Plugins",
+  "description": "Official Claude Code plugins installed locally",
+  "version": "1.0.0",
+  "plugins": [
+    {
+      "id": "feature-dev",
+      "path": "../feature-dev",
+      "name": "Feature Development",
+      "description": "Comprehensive feature development workflow with specialized agents"
+    },
+    {
+      "id": "commit-commands",
+      "path": "../commit-commands",
+      "name": "Commit Commands",
+      "description": "Git workflow automation with commit, push, and PR commands"
+    },
+    {
+      "id": "code-review",
+      "path": "../code-review",
+      "name": "Code Review",
+      "description": "Automated PR code review with multiple specialized agents"
+    },
+    {
+      "id": "agent-sdk-dev",
+      "path": "../agent-sdk-dev",
+      "name": "Agent SDK Development",
+      "description": "Development kit for Claude Agent SDK"
+    },
+    {
+      "id": "claude-opus-4-5-migration",
+      "path": "../claude-opus-4-5-migration",
+      "name": "Claude Opus 4.5 Migration",
+      "description": "Migrate code from Sonnet 4.x and Opus 4.1 to Opus 4.5"
+    },
+    {
+      "id": "explanatory-output-style",
+      "path": "../explanatory-output-style",
+      "name": "Explanatory Output Style",
+      "description": "Educational insights about implementation choices"
+    },
+    {
+      "id": "frontend-design",
+      "path": "../frontend-design",
+      "name": "Frontend Design",
+      "description": "Production-grade frontend interfaces"
+    },
+    {
+      "id": "hookify",
+      "path": "../hookify",
+      "name": "Hookify",
+      "description": "Create custom hooks to prevent unwanted behaviors"
+    },
+    {
+      "id": "learning-output-style",
+      "path": "../learning-output-style",
+      "name": "Learning Output Style",
+      "description": "Interactive learning mode"
+    },
+    {
+      "id": "plugin-dev",
+      "path": "../plugin-dev",
+      "name": "Plugin Development",
+      "description": "Comprehensive toolkit for developing Claude Code plugins"
+    },
+    {
+      "id": "pr-review-toolkit",
+      "path": "../pr-review-toolkit",
+      "name": "PR Review Toolkit",
+      "description": "Specialized PR review agents"
+    },
+    {
+      "id": "ralph-wiggum",
+      "path": "../ralph-wiggum",
+      "name": "Ralph Wiggum",
+      "description": "Self-referential AI loops for iterative development"
+    },
+    {
+      "id": "security-guidance",
+      "path": "../security-guidance",
+      "name": "Security Guidance",
+      "description": "Security reminder hook for file editing"
+    }
+  ]
+}

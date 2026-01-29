@@ -1,0 +1,14 @@
+{
+  "name": "wdk-skill",
+  "version": "1.0.0",
+  "description": "Integrate Tether's Wallet Development Kit (WDK) into any project. Build self-custodial wallets with multi-chain support.",
+  "author": "WDK Skill",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/wdk-skill/wdk-skill",
+  "commands": [
+    {
+      "name": "wdk",
+      "description": "WDK integration wizard - set up wallets, send transactions, swap tokens, bridge assets"
+    }
+  ]
+}
